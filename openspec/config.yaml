@@ -1,20 +1,28 @@
 schema: spec-driven
 
-# Project context (optional)
-# This is shown to AI when creating artifacts.
-# Add your tech stack, conventions, style guides, domain knowledge, etc.
-# Example:
-#   context: |
-#     Tech stack: TypeScript, React, Node.js
-#     We use conventional commits
-#     Domain: e-commerce platform
+context: |
+  Projeto: HC UTI Manager (Reserva UTI) — Hospital das Clínicas da UFPE (HC-UFPE / EBSERH) — SETISD.
+  Idioma padrão: Português (pt-BR) para toda documentação, propostas, specs, tasks e mensagens de interface.
+  Stack Backend: Python 3.10+, FastAPI (em src/), SQLAlchemy 2.0 assíncrono, Alembic, autenticação Active Directory via ldap3 + JWT.
+  Stack Frontend: Vue 3 (Composition API, <script setup lang="ts">), TypeScript, Vite, Pinia, Tailwind CSS (em frontend/src/, build estático em src/static/dist/).
+  Bancos de Dados:
+    - SQLite local (SQLITE_DSN -> data/app.db) para estado da UTI, solicitações de vaga, reservas, passagem de caso, solicitações de alta, alertas, perfis e histórico/auditoria.
+    - PostgreSQL AGHU (POSTGRES_DSN -> 10.34.0.92:5432/dbaghu) somente leitura para censo físico de leitos e dados de pacientes/cirurgias agendadas.
+  Perfis de Acesso (RBAC):
+    - UTI / UTI-Admin (gestão de leitos, reservas, liberação de encaminhamento, altas)
+    - BC / BC-Admin (Bloco Cirúrgico), COB / COB-Admin (Centro Obstétrico), HEM / HEM-Admin (Hemodinâmica)
+    - Administrador (acesso total) e Comum (somente visualização)
+  Infraestrutura de Deploy:
+    - Desenvolvimento local no Windows (usar .\.venv\Scripts\python.exe).
+    - Homologação (10.34.0.151) e Produção (10.34.0.192 - https://reservauti.hc-ufpe.ebserh) rodando em Linux via Podman Compose (hc-uti-backend + hc-uti-nginx) gerenciados pelo systemd (hc-uti.service).
 
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always include a "Non-goals" section
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
+rules:
+  proposal:
+    - Escrever sempre em Português (pt-BR).
+    - Mapear impactos nos documentos de especificação do projeto (docs/projeto_inicial/, docs/ e CHANGELOG.md).
+  design:
+    - Escrever sempre em Português (pt-BR).
+    - Considerar controle de acesso por perfil (RBAC) e registro no histórico/auditoria em toda operação mutável.
+  tasks:
+    - Escrever sempre em Português (pt-BR).
+    - Incluir tarefa final para sincronização da documentação (docs/projeto_inicial/, docs/, CHANGELOG.md) conforme regra em .agents/AGENTS.md.

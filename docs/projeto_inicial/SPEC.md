@@ -75,6 +75,9 @@ As especificações detalhadas de cada etapa do projeto estão distribuídas nos
 - [x] **[TASK-020]** Adição do Middleware de HTTP Security Headers (`X-Content-Type-Options`, `X-Frame-Options`, `Cache-Control: no-store`) em `src/main.py`.
 - [x] **[TASK-021]** Proteção estrita de autenticação JWT na rota `GET /api/leitos` e `GET /api/leitos/disponiveis`.
 
+### Fase 6: Versão 1.8.2 — Monitoramento Fidedigno e Usuários Ativos em Tempo Real
+- [x] **[TASK-022]** Aprimoramento do `GET /api/health` com estado `degraded` (HTTP 503) para falhas no AGHU em operação real (`MOCK_BEDS=false`) e contagem de `active_users` por janela deslizante de 15 minutos em memória (`AuthHandler`).
+
 ---
 
 ## 5. Critérios de Verificação Global

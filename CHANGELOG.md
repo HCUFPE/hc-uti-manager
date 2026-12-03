@@ -12,6 +12,22 @@ Este documento mantém o histórico público, auditável e imutável de todas as
 ### A Fazer / Em Planejamento
 - Propostas de melhorias contínuas registradas via OpenSpec (`openspec/changes/`).
 
+## [1.8.2] - 2026-12-03 09:05
+
+### Melhorado (Changed) & Monitoramento (`/api/health`)
+- **Status de Saúde Fidedigno para o AGHU (`healthy` / `degraded` / `unhealthy`)**:
+  - O endpoint `GET /api/health` agora avalia a conectividade do banco PostgreSQL do AGHU (`aghu_postgres`) em conjunto com a flag `MOCK_BEDS`:
+    - Retorna `"status": "unhealthy"` (**HTTP 503**) quando o banco local (`app_db`) falha ou não está inicializado.
+    - Retorna `"status": "degraded"` (**HTTP 503**) quando `app_db` está conectado, mas `aghu_postgres` falha ou não está configurado em operação real (`MOCK_BEDS=false`), evitando falsos positivos em painéis de monitoramento.
+    - Mantém `"status": "healthy"` (**HTTP 200**) quando ambos estão conectados (ou quando `MOCK_BEDS=true` em desenvolvimento offline).
+- **Cálculo de `active_users` por Janela Deslizante de 15 Minutos**:
+  - Substituída a consulta antiga à tabela `refresh_tokens` (que só contabilizava sessões com `remember_me=true` por até 7 dias) por um rastreador em memória no `AuthHandler` (`src/auth/auth.py`) baseado em `time.monotonic()`.
+  - Atualização automática a cada requisição autenticada validada em `decode_token` e no `POST /api/login`, remoção imediata no `POST /api/logout` quando o usuário é identificável, e limpeza automática de entradas inativas após 15 minutos.
+- **Testes Automatizados**:
+  - Adicionada suíte `tests/test_health_and_active_users.py` cobrindo os cenários de saúde e janela deslizante de usuários ativos.
+
+---
+
 ## [1.8.1] - 2026-11-04 15:35
 
 ### Corrigido (Fixed) & Integração AGHU

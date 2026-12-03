@@ -103,17 +103,22 @@ class LeitoEstadoProvider:
 *   `POST /api/solicitacoes/{sol_id}/liberar-encaminhamento` — Autoriza a transferência para a UTI. Opcionalmente aceita um payload JSON contendo `{ "passagem_caso_avaliada": { ... } }` para validação atômica de concorrência, retornando erro HTTP `409 Conflict` caso os dados tenham sido editados simultaneamente pelo Bloco.
 
 ### E. Telemetria e Monitoramento de Saúde (`/api/health`)
-*   `GET /api/health` — Endpoint público de monitoramento e sondas de infraestrutura (Uptime Kuma, Zabbix, K8s). Executa `SELECT 1` no banco principal SQLite (`app_db`) e checa o banco secundário AGHU (`aghu_postgres`).
+*   `GET /api/health` — Endpoint público de monitoramento e sondas de infraestrutura (Painel SETISD, Uptime Kuma, Zabbix, K8s). Executa `SELECT 1` no banco principal SQLite (`app_db`) e checa o banco secundário AGHU (`aghu_postgres`), além de contabilizar `active_users` com base na janela deslizante de 15 minutos de requisições autenticadas em memória (`AuthHandler`).
+*   **Regras de Status e Código HTTP:**
+    *   `healthy` (**HTTP 200 OK**): `app_db` conectado e `aghu_postgres` conectado (ou `MOCK_BEDS=true` em desenvolvimento offline).
+    *   `degraded` (**HTTP 503 Service Unavailable**): `app_db` conectado, mas `aghu_postgres` com falha ou não configurado quando `MOCK_BEDS=false`.
+    *   `unhealthy` (**HTTP 503 Service Unavailable**): `app_db` inacessível, com erro ou não inicializado.
 *   **Contrato de Resposta (HTTP 200 OK ou HTTP 503 Service Unavailable):**
     ```json
     {
-      "status": "healthy",
+      "status": "healthy | degraded | unhealthy",
       "app_name": "string (ex: Reserva UTI)",
       "system_title": "string (ex: Gestão e Reserva de Leitos UTI)",
       "version": "string (versão semântica dinâmica lida de src/version.py)",
       "last_update": "string (timestamp/data legível da última atualização)",
       "organization": "Hospital das Clínicas da UFPE (HC-UFPE / EBSERH)",
       "department": "Setor de Tecnologia da Informação e Saúde Digital — SETISD",
+      "active_users": 0,
       "timestamp": "ISO 8601 UTC timestamp",
       "databases": {
         "app_db": "connected | error: ... | not_initialized",

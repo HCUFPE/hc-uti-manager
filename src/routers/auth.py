@@ -151,6 +151,8 @@ async def login(
         detalhes=f"Usuário {user['username']} efetuou login com perfil {user.get('perfil')}"
     )
 
+    auth_handler.register_user_activity(user["username"])
+
     return {"access_token": access_token, "token_type": "bearer"}
 
 
@@ -288,9 +290,22 @@ async def logout(response: Response, request: Request, db: AsyncSession = Depend
 
     """
 
+    auth_header = request.headers.get("authorization", "")
+    if auth_header.lower().startswith("bearer "):
+        bearer_token = auth_header[7:].strip()
+        username_from_jwt = auth_handler.extract_username_from_token(bearer_token)
+        if username_from_jwt:
+            auth_handler.remove_user_activity(username_from_jwt)
+
     refresh_token = request.cookies.get("refresh_token")
 
     if refresh_token:
+        from models.refresh_token import RefreshToken
+        stmt = select(RefreshToken.user_id).where(RefreshToken.token == refresh_token)
+        res = await db.execute(stmt)
+        user_id_from_cookie = res.scalar_one_or_none()
+        if user_id_from_cookie:
+            auth_handler.remove_user_activity(user_id_from_cookie)
 
         await auth_handler.invalidate_refresh_token(refresh_token, db)
 

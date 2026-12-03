@@ -7,8 +7,8 @@ import { ref } from 'vue';
 import api from '../services/api';
 
 // Valores padrão enquanto a API responde
-export const APP_VERSION = ref('1.8.1');
-export const LAST_UPDATE = ref('04/11/2026 às 15:35h');
+export const APP_VERSION = ref('1.8.2');
+export const LAST_UPDATE = ref('03/12/2026 às 09:05h');
 export const APP_NAME = ref('Reserva UTI');
 export const SYSTEM_TITLE = ref('Gestão e Reserva de Leitos UTI');
 
