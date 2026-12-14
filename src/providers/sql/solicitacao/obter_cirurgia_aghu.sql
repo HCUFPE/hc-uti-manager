@@ -4,9 +4,9 @@ SELECT
   pac.nome AS "Nome Completo",
   TO_CHAR(pac.dt_nascimento, 'DD-MM-YYYY') AS "Data de Nascimento", -- Formatado: dd-mm-aaaa
   
-  -- 2. Dados da Cirurgia e Tempo
-  TO_CHAR(cir.dthr_inicio_cirg, 'DD-MM-YYYY') AS "Data da Cirurgia", -- Formatado: dd-mm-aaaa
-  TO_CHAR(cir.dthr_inicio_cirg, 'HH24:MI') AS "Hora de Início",
+  -- 2. Dados da Cirurgia e Tempo (Data oficial do mapa cirúrgico e horário previsto)
+  TO_CHAR(cir.data, 'DD-MM-YYYY') AS "Data da Cirurgia", -- Formatado: dd-mm-aaaa
+  TO_CHAR(COALESCE(cir.dthr_prev_inicio, cir.dthr_inicio_cirg), 'HH24:MI') AS "Hora de Início",
   
   -- 3. Especialidade
   esp.nome_especialidade AS "Especialidade",
@@ -30,9 +30,10 @@ WHERE
   AND cir.unf_seq = ANY(:unf_seqs)
 
 ORDER BY 
-  CASE WHEN cir.dthr_inicio_cirg >= CURRENT_DATE THEN 0 ELSE 1 END,
-  CASE WHEN cir.dthr_inicio_cirg >= CURRENT_DATE 
-       THEN (cir.dthr_inicio_cirg - CURRENT_DATE) 
-       ELSE (CURRENT_DATE - cir.dthr_inicio_cirg) 
-  END ASC
+  CASE WHEN DATE(cir.data) >= CURRENT_DATE THEN 0 ELSE 1 END,
+  CASE WHEN DATE(cir.data) >= CURRENT_DATE 
+       THEN (DATE(cir.data) - CURRENT_DATE) 
+       ELSE (CURRENT_DATE - DATE(cir.data)) 
+  END ASC,
+  COALESCE(cir.dthr_prev_inicio, cir.data) ASC
 LIMIT 1;

@@ -29,7 +29,7 @@ Embora o sistema seja um aplicativo web executado no navegador, ele suporta a in
 A arquitetura do backend em Python (FastAPI) utiliza injeção de dependências para isolar as integrações de sistemas de terceiros (AD e AGHU):
 
 ### A. Contrato de Integração com o AGHU (PostgreSQL)
-Mapeia a busca de cirurgias programadas diretamente no banco oficial do hospital:
+Mapeia a busca de cirurgias programadas diretamente no banco oficial do hospital (conexão estritamente somente leitura). A consulta (`src/providers/sql/solicitacao/obter_cirurgia_aghu.sql`) extrai a data oficial do mapa cirúrgico (`cir.data`) e o horário previsto (`COALESCE(cir.dthr_prev_inicio, cir.dthr_inicio_cirg)`), ordenando pela proximidade de `DATE(cir.data)` em relação a `CURRENT_DATE` e desempate por `COALESCE(cir.dthr_prev_inicio, cir.data) ASC`:
 
 ```python
 # Em src/providers/interfaces/aghu_cirurgia_provider_interface.py

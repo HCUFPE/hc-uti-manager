@@ -78,6 +78,9 @@ As especificações detalhadas de cada etapa do projeto estão distribuídas nos
 ### Fase 6: Versão 1.8.2 — Monitoramento Fidedigno e Usuários Ativos em Tempo Real
 - [x] **[TASK-022]** Aprimoramento do `GET /api/health` com estado `degraded` (HTTP 503) para falhas no AGHU em operação real (`MOCK_BEDS=false`) e contagem de `active_users` por janela deslizante de 15 minutos em memória (`AuthHandler`).
 
+### Fase 7: Versão 1.8.3 — Precisão na Data e Hora Previstas de Cirurgias do AGHU
+- [x] **[TASK-023]** Correção da consulta somente leitura `obter_cirurgia_aghu.sql` para utilizar a data oficial do mapa cirúrgico (`cir.data`) e o horário previsto (`COALESCE(cir.dthr_prev_inicio, cir.dthr_inicio_cirg)`), eliminando divergências causadas por remarcações na coluna `dthr_inicio_cirg`, sem qualquer alteração nos bancos de dados ou nos indicadores.
+
 ---
 
 ## 5. Critérios de Verificação Global

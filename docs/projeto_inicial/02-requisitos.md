@@ -9,7 +9,7 @@ Este documento detalha os requisitos funcionais (RF) e requisitos não funcionai
 | ID | Título | Descrição | Nível de Importância |
 | :--- | :--- | :--- | :--- |
 | **RF001** | Autenticação Híbrida | Login integrado via LDAP/Active Directory corporativo (Ebserh) com fallback automático para Mock offline em desenvolvimento. | Essencial |
-| **RF002** | Integração AGHU | Importação e sincronização em tempo real de pacientes e cirurgias agendadas a partir do banco de dados oficial (PostgreSQL). | Essencial |
+| **RF002** | Integração AGHU | Importação e sincronização em tempo real de pacientes e cirurgias agendadas a partir do banco de dados oficial (PostgreSQL), utilizando a data oficial do mapa cirúrgico (`cir.data`) e o horário previsto (`cir.dthr_prev_inicio`, com fallback para `cir.dthr_inicio_cirg`) para espelhar fielmente a tela "Lista de Cirurgias" do AGHU. | Essencial |
 | **RF003** | Criação e Priorização de Solicitações | Permitir a criação de solicitações de vagas na UTI (importando dados de cirurgias do AGHU) e a definição ou reordenação manual das prioridades clínicas de atendimento (P1 a P10) na fila. | Essencial |
 | **RF004** | Censo de Leitos (Bed Cards) | Painel visual dinâmico com cards para cada leito da UTI (mostrando ocupante atual, alta solicitada ou próxima reserva). | Essencial |
 | **RF005** | Reserva de Leitos | Vinculação de uma solicitação de vaga pendente a um leito físico disponível, atualizando o status para "Reservado". | Essencial |

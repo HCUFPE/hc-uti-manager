@@ -12,6 +12,18 @@ Este documento mantém o histórico público, auditável e imutável de todas as
 ### A Fazer / Em Planejamento
 - Propostas de melhorias contínuas registradas via OpenSpec (`openspec/changes/`).
 
+## [1.8.3] - 2026-12-14 14:55
+
+### Corrigido (Fixed) & Integração AGHU
+- **Alinhamento da Data e Hora da Cirurgia ao Mapa Cirúrgico Oficial do AGHU (`obter_cirurgia_aghu.sql`)**:
+  - Substituída a leitura de `cir.dthr_inicio_cirg` (horário real de início da cirurgia, sujeito a valores nulos ou datas desatualizadas após remarcações no AGHU, como identificado no prontuário `22374987`) pela data oficial do mapa cirúrgico (`cir.data`) e pelo horário previsto (`COALESCE(cir.dthr_prev_inicio, cir.dthr_inicio_cirg)`).
+  - Atualizada a cláusula `ORDER BY` para priorizar a proximidade temporal com base em `DATE(cir.data)` em relação a `CURRENT_DATE` e desempate por `COALESCE(cir.dthr_prev_inicio, cir.data) ASC`, espelhando fielmente a tela "Lista de Cirurgias" do AGHU.
+  - **Garantia de Não-Impacto:** Ajuste restrito à consulta `SELECT` de leitura do AGHU — nenhuma tabela, migração, registro histórico ou cálculo de indicadores operacionais foi alterado.
+- **Testes Automatizados**:
+  - Adicionado teste `tests/test_aghu_cirurgia_query.py` validando a integridade da consulta SQL.
+
+---
+
 ## [1.8.2] - 2026-12-03 09:05
 
 ### Melhorado (Changed) & Monitoramento (`/api/health`)
