@@ -81,6 +81,9 @@ As especificações detalhadas de cada etapa do projeto estão distribuídas nos
 ### Fase 7: Versão 1.8.3 — Precisão na Data e Hora Previstas de Cirurgias do AGHU
 - [x] **[TASK-023]** Correção da consulta somente leitura `obter_cirurgia_aghu.sql` para utilizar a data oficial do mapa cirúrgico (`cir.data`) e o horário previsto (`COALESCE(cir.dthr_prev_inicio, cir.dthr_inicio_cirg)`), eliminando divergências causadas por remarcações na coluna `dthr_inicio_cirg`, sem qualquer alteração nos bancos de dados ou nos indicadores.
 
+### Fase 8: Versão 1.8.4 — Exibição Visual de Bloqueio Administrativo nos Leitos
+- [x] **[TASK-024]** Exibição visual da etiqueta `Bloqueio Administrativo` nos cards de leito (`BedCard.vue` / `Home.vue`) e nos modais de seleção de leito (`Solicitacoes.vue` e `Home.vue`) a partir do campo `status_detalhado` do AGHU, mantendo inalteradas todas as regras operacionais, reservas e indicadores.
+
 ---
 
 ## 5. Critérios de Verificação Global

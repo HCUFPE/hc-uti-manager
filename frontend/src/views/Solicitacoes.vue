@@ -373,6 +373,9 @@
               <span v-if="leito.ja_tem_reserva" class="text-amber-600 font-medium">
                 Reservado (Pront. {{ leito.prontuario_proximo }})
               </span>
+              <span v-else-if="(leito.status_detalhado || '').toUpperCase().includes('BLOQUEIO ADMINISTRATIVO')" class="text-slate-600 font-medium">
+                Bloqueio Administrativo
+              </span>
               <span v-else class="capitalize">
                 {{ leito.status }} {{ leito.alta_solicitada ? '(Alta solicitada)' : '' }}
               </span>

@@ -12,6 +12,17 @@ Este documento mantém o histórico público, auditável e imutável de todas as
 ### A Fazer / Em Planejamento
 - Propostas de melhorias contínuas registradas via OpenSpec (`openspec/changes/`).
 
+## [1.8.4] - 2026-12-16 08:00
+
+### Melhorado (Changed) & Interface (Painel de Leitos)
+- **Exibição Visual de "Bloqueio Administrativo" nos Leitos**:
+  - Propagado o campo `status_detalhado` (já fornecido pela API `/api/leitos` a partir do censo AGHU) para o componente `BedCard.vue` em `Home.vue`.
+  - Leitos com status detalhado `BLOQUEIO ADMINISTRATIVO` no AGHU agora exibem o selo visual **`Bloqueio Administrativo`** no card (substituindo o selo verde `Disponível` quando sem reserva, ou como etiqueta secundária abaixo de `Reservado` quando houver reserva ativa).
+  - Adicionada indicação informativa **`Bloqueio Administrativo`** nos modais de seleção de leito (`Reservar Leito` em `Solicitacoes.vue` e `Mudar Leito` em `Home.vue`).
+  - **Garantia de Não-Impacto:** Ajuste estritamente visual no frontend — nenhuma regra de reserva, SQL, indicador operacional ou banco de dados foi modificado.
+
+---
+
 ## [1.8.3] - 2026-12-14 14:55
 
 ### Corrigido (Fixed) & Integração AGHU

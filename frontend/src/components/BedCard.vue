@@ -34,7 +34,21 @@
       </div>
 
       <div class="flex flex-col items-end gap-1 shrink-0">
-        <StatusBadge :status="bloqueadoClinico ? 'reservado' : status" />
+        <span
+          v-if="isBloqueioAdministrativo && !bloqueadoClinico && !proximoPaciente && status === 'disponivel'"
+          class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold leading-none border shadow-sm bg-slate-100 text-slate-700 border-slate-300/90"
+        >
+          <LockClosedIcon class="h-3.5 w-3.5 shrink-0 text-slate-600" />
+          <span>Bloqueio Administrativo</span>
+        </span>
+        <StatusBadge v-else :status="bloqueadoClinico ? 'reservado' : status" />
+        <span
+          v-if="isBloqueioAdministrativo && (bloqueadoClinico || proximoPaciente || status !== 'disponivel')"
+          class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold leading-none border shadow-sm bg-slate-100 text-slate-700 border-slate-300/90 mt-0.5"
+        >
+          <LockClosedIcon class="h-3.5 w-3.5 shrink-0 text-slate-600" />
+          <span>Bloqueio Administrativo</span>
+        </span>
         <span 
           v-if="(bloqueadoClinico || proximoPaciente) && (status === 'higienizacao' || (statusAghuOriginal && ['higienizacao', 'limpeza'].includes(statusAghuOriginal)))" 
           class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold leading-none border shadow-sm bg-amber-50 text-amber-700 border-amber-200/80 mt-0.5"
@@ -350,7 +364,7 @@
 <script setup lang="ts">
 import { computed, ref, onMounted, onUnmounted } from 'vue';
 import { useAuthStore } from '../stores/auth';
-import { ExclamationTriangleIcon, ClockIcon, MapPinIcon, ArrowPathIcon } from '@heroicons/vue/24/outline';
+import { ExclamationTriangleIcon, ClockIcon, MapPinIcon, ArrowPathIcon, LockClosedIcon } from '@heroicons/vue/24/outline';
 import StatusBadge from './StatusBadge.vue';
 import UiBadge from './ui/Badge.vue';
 import Modal from './Modal.vue';
@@ -388,9 +402,14 @@ const props = defineProps<{
   bloqueadoClinico?: boolean;
   passagemCaso?: string;
   statusAghuOriginal?: string;
+  statusDetalhado?: string;
 }>();
 
 const authStore = useAuthStore();
+
+const isBloqueioAdministrativo = computed(() =>
+  (props.statusDetalhado || '').trim().toUpperCase().includes('BLOQUEIO ADMINISTRATIVO')
+);
 
 const showModalHandover = ref(false);
 

@@ -223,6 +223,9 @@
               <span v-else-if="leito.bloqueado_clinico" class="text-indigo-600 font-medium">
                 Reservado (Clínico/COB/HEM)
               </span>
+              <span v-else-if="(leito.status_detalhado || '').toUpperCase().includes('BLOQUEIO ADMINISTRATIVO')" class="text-slate-600 font-medium">
+                Bloqueio Administrativo
+              </span>
               <span v-else class="capitalize">
                 {{ leito.status }} {{ leito.alta_solicitada ? '(Alta solicitada)' : '' }}
               </span>
@@ -287,6 +290,7 @@ type Leito = {
   bloqueadoClinico?: boolean;
   passagemCaso?: string;
   statusAghuOriginal?: string;
+  statusDetalhado?: string;
 };
 
 const leitos = ref<Leito[]>([]);
@@ -355,6 +359,7 @@ const loadLeitos = async () => {
       bloqueadoClinico: l.bloqueado_clinico || false,
       passagemCaso: l.passagem_caso || undefined,
       statusAghuOriginal: l.status_aghu_original || undefined,
+      statusDetalhado: l.status_detalhado || undefined,
     }));
 
     // Identificar leitos com cirurgia concluída e encaminhamento pendente de liberação
